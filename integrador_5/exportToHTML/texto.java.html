@@ -1,0 +1,110 @@
+<html>
+<head>
+<title>texto.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+texto.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Scanner</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">texto </span><span class="s2">{</span>
+
+
+    <span class="s0">private </span><span class="s1">String cadenaActual</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String identificadorModulo</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">longitudMaxima</span><span class="s2">;</span>
+
+
+    <span class="s0">public </span><span class="s1">texto</span><span class="s2">(</span><span class="s1">String cadenaInicial</span><span class="s2">, </span><span class="s1">String idModulo</span><span class="s2">, </span><span class="s0">int </span><span class="s1">longitudMaxima</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">cadenaActual </span><span class="s2">= </span><span class="s1">cadenaInicial</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">identificadorModulo </span><span class="s2">= </span><span class="s1">idModulo</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">longitudMaxima </span><span class="s2">= </span><span class="s1">longitudMaxima</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public </span><span class="s1">String agregarPrefijo</span><span class="s2">(</span><span class="s1">String prefijo</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">prefijo </span><span class="s2">+ </span><span class="s0">this</span><span class="s2">.</span><span class="s1">cadenaActual</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    
+    <span class="s0">public int </span><span class="s1">contarEspacios</span><span class="s2">() {</span>
+        <span class="s0">int </span><span class="s1">contador </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">cadenaActual</span><span class="s2">.</span><span class="s1">length</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">cadenaActual</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">) == </span><span class="s4">' '</span><span class="s2">) {</span>
+                <span class="s1">contador</span><span class="s2">++;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">contador</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public boolean </span><span class="s1">cambiarCadena</span><span class="s2">(</span><span class="s1">String nuevaCadena</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">nuevaCadena</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &lt;= </span><span class="s1">longitudMaxima</span><span class="s2">) {</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">cadenaActual </span><span class="s2">= </span><span class="s1">nuevaCadena</span><span class="s2">;</span>
+            <span class="s0">return true</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s0">return false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getIdentificadorModulo</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">identificadorModulo</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getCadenaActual</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">cadenaActual</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">Scanner sc </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scanner</span><span class="s2">(</span><span class="s1">System</span><span class="s2">.</span><span class="s1">in</span><span class="s2">);</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;=== Modulo: Gestión de Cadenas ===&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;Ingrese el identificador del módulo: &quot;</span><span class="s2">);</span>
+        <span class="s1">String id </span><span class="s2">= </span><span class="s1">sc</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;Ingrese la cadena inicial: &quot;</span><span class="s2">);</span>
+        <span class="s1">String inicial </span><span class="s2">= </span><span class="s1">sc</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;Ingrese la longitud máxima permitida: &quot;</span><span class="s2">);</span>
+        <span class="s0">int </span><span class="s1">max </span><span class="s2">= </span><span class="s1">sc</span><span class="s2">.</span><span class="s1">nextInt</span><span class="s2">();</span>
+        <span class="s1">sc</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+        <span class="s1">texto modulo </span><span class="s2">= </span><span class="s0">new </span><span class="s1">texto</span><span class="s2">(</span><span class="s1">inicial</span><span class="s2">, </span><span class="s1">id</span><span class="s2">, </span><span class="s1">max</span><span class="s2">);</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s0">\n</span><span class="s4">--- Datos Iniciales ---&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Identificador del módulo: &quot; </span><span class="s2">+ </span><span class="s1">modulo</span><span class="s2">.</span><span class="s1">getIdentificadorModulo</span><span class="s2">());</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Cadena actual: &quot; </span><span class="s2">+ </span><span class="s1">modulo</span><span class="s2">.</span><span class="s1">getCadenaActual</span><span class="s2">());</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Espacios en la cadena: &quot; </span><span class="s2">+ </span><span class="s1">modulo</span><span class="s2">.</span><span class="s1">contarEspacios</span><span class="s2">());</span>
+
+        <span class="s1">String prefijo </span><span class="s2">= </span><span class="s4">&quot;[TEST] &quot;</span><span class="s2">;</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s0">\n</span><span class="s4">Cadena con prefijo '&quot; </span><span class="s2">+ </span><span class="s1">prefijo </span><span class="s2">+ </span><span class="s4">&quot;':&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">modulo</span><span class="s2">.</span><span class="s1">agregarPrefijo</span><span class="s2">(</span><span class="s1">prefijo</span><span class="s2">));</span>
+
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s0">\n</span><span class="s4">Ingrese una nueva cadena: &quot;</span><span class="s2">);</span>
+        <span class="s1">String nueva </span><span class="s2">= </span><span class="s1">sc</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">modulo</span><span class="s2">.</span><span class="s1">cambiarCadena</span><span class="s2">(</span><span class="s1">nueva</span><span class="s2">)) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Cadena actualizada: &quot; </span><span class="s2">+ </span><span class="s1">modulo</span><span class="s2">.</span><span class="s1">getCadenaActual</span><span class="s2">());</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Espacios ahora: &quot; </span><span class="s2">+ </span><span class="s1">modulo</span><span class="s2">.</span><span class="s1">contarEspacios</span><span class="s2">());</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;ERROR: La cadena supera la longitud máxima permitida.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">sc</span><span class="s2">.</span><span class="s1">close</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
